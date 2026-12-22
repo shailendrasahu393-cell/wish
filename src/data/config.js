@@ -1,7 +1,7 @@
 ﻿export const config = {
-  herName: 'SHONAM', birthdayDate: '28/12/2007', eyeImage: '/assets/my-eyes.jpg', qrImage: '/assets/birthday-qr.png',
+  herName: 'SHONAM', birthdayDate: '28/12/2007', eyeImage: '/assets/my-eyes.jpg', qrImage: '/assets/birthday-qr.jpg',
   // The dark pupil in my-eyes.jpg sits in the lower-right area of the frame.
-  eyeFocalX: '70%', eyeFocalY: '82%', backgroundMusic: '/assets/With You - AP Dhillon.mp3',
+  eyeFocalX: '70%', eyeFocalY: '82%', backgroundMusic: '/assets/birthday-music.mp3',
   letter: [
     "Happy birthday, SHONAM. I hope today brings you the kind of happiness you so deserve, and that the year ahead is full of laughter, good surprises, and dreams coming true.",
     "We have only met once, so I won't pretend that I already know everything about you. But meeting you stayed on my mind. There was something about you that made me want to know the person behind that smile, slowly and sincerely.",

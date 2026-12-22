@@ -30,16 +30,31 @@ function App(){
  useEffect(()=>{if(scene!==5||done)return;const t=setInterval(()=>setSeconds(s=>s+1),1000);return()=>clearInterval(t)},[scene,done]);
  useEffect(()=>{
   const a=musicRef.current;if(!a)return;
-  const play=()=>a.play().catch(()=>{});
-  const onFirstInteraction=()=>play();
-  window.addEventListener('touchstart',onFirstInteraction,{once:true,passive:true});
-  window.addEventListener('pointerdown',onFirstInteraction,{once:true});
-  window.addEventListener('keydown',onFirstInteraction,{once:true});
-  play();
+  let userInteracted=false;
+  const play=()=>{
+   if(!a.paused)return;
+   a.play().catch(()=>{});
+  };
+  const onUserGesture=()=>{
+   if(userInteracted)return;
+   userInteracted=true;
+   a.load();
+   play();
+  };
+  const onReady=()=>{
+   if(userInteracted)play();
+  };
+  window.addEventListener('touchstart',onUserGesture,{once:true,capture:true,passive:false});
+  window.addEventListener('pointerdown',onUserGesture,{once:true,capture:true});
+  window.addEventListener('keydown',onUserGesture,{once:true,capture:true});
+  a.addEventListener('canplay',onReady);
+  a.addEventListener('loadeddata',onReady);
   return()=>{
-   window.removeEventListener('touchstart',onFirstInteraction);
-   window.removeEventListener('pointerdown',onFirstInteraction);
-   window.removeEventListener('keydown',onFirstInteraction);
+   window.removeEventListener('touchstart',onUserGesture,true);
+   window.removeEventListener('pointerdown',onUserGesture,true);
+   window.removeEventListener('keydown',onUserGesture,true);
+   a.removeEventListener('canplay',onReady);
+   a.removeEventListener('loadeddata',onReady);
   }
  },[]);
  const shuffle=()=>{setTiles(shuffled());setMoves(0);setSeconds(0);setPicked(null)};
